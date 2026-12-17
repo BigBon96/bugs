@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Скины жуков"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp" />
+
+        <!-- Список скинов -->
+        <LinearLayout
+            android:id="@+id/containerSkins"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <!-- Разделитель -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="#CCCCCC" />
+
+        <!-- Редактор кастомного скина -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Редактор скина"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp" />
+
+        <!-- Название -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Название скина:"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/editTextSkinName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:hint="Введите название"
+            android:inputType="text" />
+
+        <!-- Размер -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Размер жука:"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp">
+
+            <SeekBar
+                android:id="@+id/seekBarSize"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="100"
+                android:progress="50" />
+
+            <TextView
+                android:id="@+id/textViewSizeValue"
+                android:layout_width="60dp"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:text="1.0x"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Цвета -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Цвета по типам:"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <View
+                    android:id="@+id/colorNormal"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="#8B4513" />
+
+                <TextView
+                    android:id="@+id/textColorNormal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Обычный"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <View
+                    android:id="@+id/colorFast"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="#FFA500" />
+
+                <TextView
+                    android:id="@+id/textColorFast"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Быстрый"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <View
+                    android:id="@+id/colorRare"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="#FFD700" />
+
+                <TextView
+                    android:id="@+id/textColorRare"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Редкий"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Текстура -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Текстура:"
+            android:textSize="14sp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupTexture"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/radioTextureSolid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Без текстуры" />
+
+            <RadioButton
+                android:id="@+id/radioTextureStripe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Полоски" />
+
+            <RadioButton
+                android:id="@+id/radioTextureSpots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Точки" />
+        </RadioGroup>
+
+        <!-- Усики -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Тип усиков:"
+            android:textSize="14sp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupAntenna"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/radioAntennaThin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Тонкие" />
+
+            <RadioButton
+                android:id="@+id/radioAntennaThick"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Толстые" />
+
+            <RadioButton
+                android:id="@+id/radioAntennaCurly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Вьющиеся" />
+        </RadioGroup>
+
+        <!-- Кнопки -->
+        <Button
+            android:id="@+id/btnSaveCustom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Сохранить набор" />
+
+        <Button
+            android:id="@+id/btnResetCustom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Сбросить редактор" />
+
+    </LinearLayout>
+</ScrollView>

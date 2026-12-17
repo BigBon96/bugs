@@ -8,10 +8,11 @@ import com.BigBon.bugs.fragments.GameFragment
 import com.BigBon.bugs.fragments.RegistrationFragment
 import com.BigBon.bugs.fragments.RulesFragment
 import com.BigBon.bugs.fragments.SettingsFragment
+import com.BigBon.bugs.fragments.SkinsFragment
 
 class TabsPagerAdapter(fragmentActivity: FragmentActivity) : FragmentStateAdapter(fragmentActivity) {
 
-    override fun getItemCount(): Int = 5
+    override fun getItemCount(): Int = 6
 
     override fun createFragment(position: Int): Fragment {
         return when (position) {
@@ -19,7 +20,8 @@ class TabsPagerAdapter(fragmentActivity: FragmentActivity) : FragmentStateAdapte
             1 -> RulesFragment()
             2 -> AuthorsFragment()
             3 -> SettingsFragment()
-            4 -> GameFragment()
+            4 -> SkinsFragment()
+            5 -> GameFragment()
             else -> RegistrationFragment()
         }
     }

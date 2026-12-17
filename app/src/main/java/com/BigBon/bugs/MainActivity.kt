@@ -29,8 +29,8 @@ class MainActivity : AppCompatActivity() {
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
-                // Позиция 4 - это вкладка "Игра"
-                viewPager.isUserInputEnabled = position != 4
+                // Позиция 5 - это вкладка "Игра"
+                viewPager.isUserInputEnabled = position != 5
             }
         })
 
@@ -40,7 +40,8 @@ class MainActivity : AppCompatActivity() {
                 1 -> "Правила"
                 2 -> "Авторы"
                 3 -> "Настройки"
-                4 -> "Игра"
+                4 -> "Скины"
+                5 -> "Игра"
                 else -> ""
             }
         }.attach()

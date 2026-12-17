@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import com.BigBon.bugs.R
 import com.BigBon.bugs.game.BugFactory
 import com.BigBon.bugs.models.Bug
+import com.BigBon.bugs.models.BugSkin
 import com.BigBon.bugs.models.GameSettings
 import com.BigBon.bugs.models.GameStats
 import com.BigBon.bugs.views.GameView
@@ -37,6 +38,7 @@ class GameFragment : Fragment() {
 
     private lateinit var gameSettings: GameSettings
     private var remainingTime: Long = 0
+    private var currentSkin: BugSkin = BugSkin()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -55,6 +57,10 @@ class GameFragment : Fragment() {
         tvHits = view.findViewById(R.id.tvHits)
         tvMisses = view.findViewById(R.id.tvMisses)
 
+        // Загружаем скин при первом создании
+        currentSkin = BugSkin.load(requireContext())
+        gameView.skin = currentSkin
+
         setupGameView()
         startGame()
     }
@@ -63,6 +69,8 @@ class GameFragment : Fragment() {
         super.onResume()
         // Перезагружаем настройки при возвращении на фрагмент
         gameSettings = GameSettings.load(requireContext())
+        currentSkin = BugSkin.load(requireContext())
+        gameView.skin = currentSkin
     }
 
     private fun setupGameView() {

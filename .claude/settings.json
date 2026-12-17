@@ -1,0 +1,6 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://ru.cheapvibecode.ru",
+    "ANTHROPIC_AUTH_TOKEN": "sk-cvc-12617d386d051f0746cd8391e1ff5f59daaa15a66773b8a7b5d38d3727a10a69"
+  }
+}

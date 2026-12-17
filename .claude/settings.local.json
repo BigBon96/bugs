@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git merge *)",
+      "Bash(git push *)",
+      "PowerShell(Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\(\"C:\\\\Users\\\\1\\\\Desktop\\\\Mobile\\\\bugs\\\\Лабы по ПМУ.docx\"\\); $entry = $zip.Entries | Where-Object { $_.Name -eq \"document.xml\" }; $stream = $entry.Open\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $content = $reader.ReadToEnd\\(\\); $reader.Close\\(\\); $stream.Close\\(\\); $zip.Dispose\\(\\); $content)",
+      "Bash(pip install *)",
+      "Bash(python -c ' *)",
+      "Bash(docker run *)",
+      "Bash(docker cp *)",
+      "Bash(docker exec *)",
+      "Bash(export MSYS_NO_PATHCONV=1)"
+    ]
+  }
+}
